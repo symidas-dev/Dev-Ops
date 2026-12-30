@@ -92,9 +92,9 @@ Requirement → GitHub Issue (con DoD) → GitHub Project Task → Git Branch �
   - **Stack de la app:** Node.js (Express) + SQLite + UI ligera (HTML/EJS).
   - **Estrategia de branching (LO2):** Trunk-Based / GitHub Flow (`feature/*`, `fix/*`, `docs/*` → PR → `main`).
   - **Observabilidad (LO9):** Prometheus + Grafana en Docker Compose (endpoint `/metrics` con `prom-client`).
-- [ ] **Fase 1 — Documentación Base en `README.md` (LO1, LO2, LO4, LO7, LO9)**
+- [x] **Fase 1 — Documentación Base en `README.md` (LO1, LO2, LO4, LO7, LO9)**
   - Redactar secciones de requisitos, descomposición, comparativa de branching, informe de CI + SemVer, comparativa Playwright vs Selenium, comparativa de monitorización.
-- [ ] **Fase 2 — GitHub Projects & Issues (LO3)**
+- [x] **Fase 2 — GitHub Projects & Issues (LO3)**
   - Crear el proyecto en GitHub Projects (`Applied DevOps - Hospital Management`).
   - Crear Issues para cada módulo/tarea con su **Definition of Done (DoD)** y vincularlos al board.
 - [ ] **Fase 3 — Implementación de la App (Hospital Management)**
