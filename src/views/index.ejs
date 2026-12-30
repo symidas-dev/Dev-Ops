@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 800px; padding: 0 1rem; color: #1f2937; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 data-testid="app-title"><%= title %></h1>
+    <span class="badge">Applied DevOps</span>
+  </header>
+  <main>
+    <p>Hospital Management Web Application — Patient, Doctor, Appointment &amp; Medical Records.</p>
+    <p><a href="/health" data-testid="health-link">Health Check</a></p>
+  </main>
+</body>
+</html>

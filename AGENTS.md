@@ -117,7 +117,14 @@ Requirement → GitHub Issue (con DoD) → GitHub Project Task → Git Branch �
 
 ---
 
-## 6. Checklist de Defensa (Sección 4.2 del PDF)
+## 7. Requisitos específicos de los Labs (Lab 1–8)
+
+- **Lab 1–2:** User Stories (`US-XX`), Story Points (Fibonacci), planificación de Sprints y diagrama de actividad UML (`.drawio`) en `docs/`.
+- **Lab 3:** Issue templates en `.github/ISSUE_TEMPLATE/`, ramas `<issue>-<desc>` creadas con `gh issue develop`, y campos en GitHub Projects (`Story Points`, `Priority`, `Sprint`, `Status`).
+- **Lab 4–5:** `docs/git-workflow.md`, `docs/branching-strategy.md`, tags anotados SemVer (`vX.Y.Z`) y GitHub Releases.
+- **Lab 6:** `Dockerfile` multi-stage (imagen base fija, usuario non-root, `ENTRYPOINT`/`CMD` en exec form, labels `org.opencontainers.image.*`, `HEALTHCHECK`), `.dockerignore` y `docs/docker-build.md`.
+- **Lab 7:** Pirámide de 4 niveles (Unit, Integration, E2E, Playwright UI con atributos `data-testid`) y quality gate de cobertura.
+- **Lab 8:** `.github/scripts/version.sh`, `docs/versioning.md`, build-once y promoción mediante `docker buildx imagetools create` a GHCR.
 
 En la defensa del proyecto hay que demostrar **3 cosas**:
 
