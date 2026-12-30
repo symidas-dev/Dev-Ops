@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 960px; padding: 0 1rem; color: #1f2937; }
+    nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    form.inline { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    input, button { padding: 0.45rem 0.7rem; border: 1px solid #d1d5db; border-radius: 4px; }
+    button { background: #0284c7; color: #fff; border: none; cursor: pointer; }
+    button.danger { background: #ef4444; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #e5e7eb; padding: 0.6rem; text-align: left; }
+    .error { color: #b91c1c; background: #fee2e2; padding: 0.5rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+  </nav>
+
+  <h1>Patients</h1>
+
+  <form method="get" action="/patients" class="inline">
+    <input type="text" name="q" value="<%= q %>" placeholder="Search by name or contact" data-testid="patient-search">
+    <button type="submit">Search</button>
+  </form>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <% if (user.role === 'Admin' || user.role === 'Receptionist') { %>
+    <form method="post" action="/patients" class="inline">
+      <input type="text" name="name" placeholder="Full name" data-testid="patient-name" required>
+      <input type="date" name="date_of_birth" data-testid="patient-dob" required>
+      <input type="text" name="contact" placeholder="Phone or email" data-testid="patient-contact" required>
+      <input type="text" name="address" placeholder="Address" data-testid="patient-address" required>
+      <button type="submit" data-testid="patient-submit">Add Patient</button>
+    </form>
+  <% } %>
+
+  <table data-testid="patients-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>DOB</th>
+        <th>Contact</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const p of patients) { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><%= p.name %></td>
+          <td><%= p.date_of_birth %></td>
+          <td><%= p.contact %></td>
+          <td><%= p.address %></td>
+          <td>
+            <% if (user.role === 'Admin' || user.role === 'Receptionist') { %>
+              <form method="post" action="/patients/<%= p.id %>/deactivate" style="display:inline;">
+                <button type="submit" class="danger" data-testid="deactivate-patient-<%= p.id %>">Deactivate</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>
