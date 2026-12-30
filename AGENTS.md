@@ -97,21 +97,21 @@ Requirement → GitHub Issue (con DoD) → GitHub Project Task → Git Branch �
 - [x] **Fase 2 — GitHub Projects & Issues (LO3)**
   - Crear el proyecto en GitHub Projects (`Applied DevOps - Hospital Management`).
   - Crear Issues para cada módulo/tarea con su **Definition of Done (DoD)** y vincularlos al board.
-- [ ] **Fase 3 — Implementación de la App (Hospital Management)**
+- [x] **Fase 3 — Implementación de la App (Hospital Management)**
   - Desarrollar mediante ramas + PRs: Auth/RBAC, Pacientes, Doctores, Citas (validando solapamiento), Historial Médico + Export CSV, Tests unitarios/integración.
-- [ ] **Fase 4 — Containerización y Observabilidad (LO6, LO9)**
+- [x] **Fase 4 — Containerización y Observabilidad (LO6, LO9)**
   - `Dockerfile` con `HEALTHCHECK` + `docker-compose.yml` con política de reinicio (`unless-stopped`) para auto-recuperación.
   - Exponer métricas (`/metrics`) y levantar Prometheus + Grafana (o equivalente) con dashboard básico.
-- [ ] **Fase 5 — Self-Hosted Runner + Pipeline CI (LO5)**
+- [x] **Fase 5 — Self-Hosted Runner + Pipeline CI (LO5)**
   - Configurar **self-hosted runner** en local/VM y conectarlo al repo.
   - Crear `.github/workflows/ci.yml` (`runs-on: self-hosted`) con build, tests y empaquetado.
-- [ ] **Fase 6 — Tests E2E con Playwright en CI (LO8)**
+- [x] **Fase 6 — Tests E2E con Playwright en CI (LO8)**
   - Escribir tests Playwright cubriendo flujos clave (login, crear paciente, crear cita, evitar doble reserva, exportar CSV).
   - Integrar ejecución de Playwright en GitHub Actions y guardar reportes como artefactos.
-- [ ] **Fase 7 — Pipeline CD + GHCR (LO6)**
+- [x] **Fase 7 — Pipeline CD + GHCR (LO6)**
   - Crear/extender workflow para construir imagen Docker, etiquetar con SemVer y publicar en **GHCR** (`ghcr.io/symidas-dev/dev-ops`), adjuntando artefactos (reportes/logs).
   - Documentar en `README.md` los pasos de despliegue en entorno prototipo.
-- [ ] **Fase 8 — Verificación Final y Defensa**
+- [x] **Fase 8 — Verificación Final y Defensa**
   - Verificar que todos los workflows están en verde en GitHub Actions.
   - Revisar `README.md` contra los 9 Learning Outcomes (96 pts).
 
