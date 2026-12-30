@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 1000px; padding: 0 1rem; color: #1f2937; }
+    nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    form.inline { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    input, select, button { padding: 0.45rem 0.7rem; border: 1px solid #d1d5db; border-radius: 4px; }
+    button { background: #0284c7; color: #fff; border: none; cursor: pointer; }
+    button.danger { background: #ef4444; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #e5e7eb; padding: 0.6rem; text-align: left; }
+    .error { color: #b91c1c; background: #fee2e2; padding: 0.5rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+  </nav>
+
+  <h1>Appointments</h1>
+
+  <% if (error) { %>
+    <p class="error" data-testid="appointment-error"><%= error %></p>
+  <% } %>
+
+  <% if (user.role === 'Admin' || user.role === 'Receptionist') { %>
+    <form method="post" action="/appointments" class="inline">
+      <select name="patient_id" data-testid="appointment-patient" required>
+        <option value="">Select patient</option>
+        <% for (const p of patients) { %>
+          <option value="<%= p.id %>"><%= p.name %></option>
+        <% } %>
+      </select>
+      <select name="doctor_id" data-testid="appointment-doctor" required>
+        <option value="">Select doctor</option>
+        <% for (const d of doctors) { %>
+          <option value="<%= d.id %>"><%= d.name %> (<%= d.specialization %>)</option>
+        <% } %>
+      </select>
+      <input type="date" name="appointment_date" data-testid="appointment-date" required>
+      <input type="time" name="appointment_time" data-testid="appointment-time" required>
+      <input type="text" name="reason" placeholder="Reason for visit" data-testid="appointment-reason" required>
+      <button type="submit" data-testid="appointment-submit">Schedule</button>
+    </form>
+  <% } %>
+
+  <table data-testid="appointments-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const a of appointments) { %>
+        <tr>
+          <td><%= a.id %></td>
+          <td><%= a.patient_name %></td>
+          <td><%= a.doctor_name %></td>
+          <td><%= a.appointment_date %></td>
+          <td><%= a.appointment_time %></td>
+          <td><%= a.reason %></td>
+          <td data-testid="appointment-status-<%= a.id %>"><%= a.status %></td>
+          <td>
+            <form method="post" action="/appointments/<%= a.id %>/status" style="display:inline;">
+              <input type="hidden" name="status" value="cancelled">
+              <button type="submit" class="danger" data-testid="cancel-appointment-<%= a.id %>">Cancel</button>
+            </form>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>
