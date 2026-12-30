@@ -7,6 +7,7 @@ const { createPatientsRouter } = require('./routes/patients');
 const { createDoctorsRouter } = require('./routes/doctors');
 const { createAppointmentsRouter } = require('./routes/appointments');
 const { createMedicalRecordsRouter } = require('./routes/medicalRecords');
+const { createMetrics } = require('./middleware/metrics');
 
 function createApp({ db, seed = true }) {
   if (seed) {
@@ -14,6 +15,8 @@ function createApp({ db, seed = true }) {
   }
 
   const app = express();
+  const { register, metricsMiddleware } = createMetrics();
+  app.use(metricsMiddleware);
 
   app.set('view engine', 'ejs');
   app.set('views', path.join(__dirname, 'views'));
@@ -40,6 +43,11 @@ function createApp({ db, seed = true }) {
     } catch (err) {
       res.status(500).json({ status: 'error', error: err.message });
     }
+  });
+
+  app.get('/metrics', async (req, res) => {
+    res.set('Content-Type', register.contentType);
+    res.end(await register.metrics());
   });
 
   app.get('/', (req, res) => {
