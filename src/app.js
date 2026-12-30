@@ -1,7 +1,14 @@
 const path = require('node:path');
 const express = require('express');
+const session = require('express-session');
+const { seedDefaultUsers } = require('./db/seed');
+const { createAuthRouter } = require('./routes/auth');
 
-function createApp({ db }) {
+function createApp({ db, seed = true }) {
+  if (seed) {
+    seedDefaultUsers(db);
+  }
+
   const app = express();
 
   app.set('view engine', 'ejs');
@@ -9,6 +16,14 @@ function createApp({ db }) {
 
   app.use(express.urlencoded({ extended: true }));
   app.use(express.json());
+  app.use(
+    session({
+      secret: process.env.SESSION_SECRET || 'dev-hospital-session-secret',
+      resave: false,
+      saveUninitialized: false,
+      cookie: { httpOnly: true, sameSite: 'lax' },
+    })
+  );
 
   app.get('/health', (req, res) => {
     try {
@@ -26,6 +41,8 @@ function createApp({ db }) {
   app.get('/', (req, res) => {
     res.render('index', { title: 'Hospital Management System' });
   });
+
+  app.use(createAuthRouter(db));
 
   return app;
 }
