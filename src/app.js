@@ -4,6 +4,7 @@ const session = require('express-session');
 const { seedDefaultUsers } = require('./db/seed');
 const { createAuthRouter } = require('./routes/auth');
 const { createPatientsRouter } = require('./routes/patients');
+const { createDoctorsRouter } = require('./routes/doctors');
 
 function createApp({ db, seed = true }) {
   if (seed) {
@@ -45,6 +46,7 @@ function createApp({ db, seed = true }) {
 
   app.use(createAuthRouter(db));
   app.use(createPatientsRouter(db));
+  app.use(createDoctorsRouter(db));
 
   return app;
 }

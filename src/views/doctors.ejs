@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 960px; padding: 0 1rem; color: #1f2937; }
+    nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    form.inline { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    input, button { padding: 0.45rem 0.7rem; border: 1px solid #d1d5db; border-radius: 4px; }
+    button { background: #0284c7; color: #fff; border: none; cursor: pointer; }
+    button.danger { background: #ef4444; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #e5e7eb; padding: 0.6rem; text-align: left; }
+    .error { color: #b91c1c; background: #fee2e2; padding: 0.5rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+  </nav>
+
+  <h1>Doctors</h1>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <% if (user.role === 'Admin') { %>
+    <form method="post" action="/doctors" class="inline">
+      <input type="text" name="name" placeholder="Doctor name" data-testid="doctor-name" required>
+      <input type="text" name="contact" placeholder="Contact" data-testid="doctor-contact" required>
+      <input type="text" name="specialization" placeholder="Specialization" data-testid="doctor-specialization" required>
+      <button type="submit" data-testid="doctor-submit">Add Doctor</button>
+    </form>
+  <% } %>
+
+  <table data-testid="doctors-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Contact</th>
+        <th>Specialization</th>
+        <th>Available</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const d of doctors) { %>
+        <tr>
+          <td><%= d.id %></td>
+          <td><%= d.name %></td>
+          <td><%= d.contact %></td>
+          <td><%= d.specialization %></td>
+          <td><%= d.available ? 'Yes' : 'No' %></td>
+          <td>
+            <% if (user.role === 'Admin') { %>
+              <form method="post" action="/doctors/<%= d.id %>/deactivate" style="display:inline;">
+                <button type="submit" class="danger" data-testid="deactivate-doctor-<%= d.id %>">Deactivate</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>
