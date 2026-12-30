@@ -6,6 +6,7 @@ const { createAuthRouter } = require('./routes/auth');
 const { createPatientsRouter } = require('./routes/patients');
 const { createDoctorsRouter } = require('./routes/doctors');
 const { createAppointmentsRouter } = require('./routes/appointments');
+const { createMedicalRecordsRouter } = require('./routes/medicalRecords');
 
 function createApp({ db, seed = true }) {
   if (seed) {
@@ -49,6 +50,7 @@ function createApp({ db, seed = true }) {
   app.use(createPatientsRouter(db));
   app.use(createDoctorsRouter(db));
   app.use(createAppointmentsRouter(db));
+  app.use(createMedicalRecordsRouter(db));
 
   return app;
 }
